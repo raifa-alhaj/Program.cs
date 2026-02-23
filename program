@@ -1,0 +1,55 @@
+using System;  // Gives access to Console and basic system functionality
+
+// Define an interface named IQuittable
+// Interfaces contain method signatures only (no method body)
+public interface IQuittable
+{
+    // This method must be implemented by any class that inherits this interface
+    void Quit();
+}
+
+// Define the Employee class
+// The colon (:) means Employee implements the IQuittable interface
+public class Employee : IQuittable
+{
+    // Property for Employee ID
+    public int Id { get; set; }
+
+    // Property for Employee first name
+    public string FirstName { get; set; }
+
+    // Property for Employee last name
+    public string LastName { get; set; }
+
+    // This method implements the Quit() method required by IQuittable
+    public void Quit()
+    {
+        // Display a message when the employee quits
+        Console.WriteLine(FirstName + " " + LastName + " has quit the company.");
+    }
+}
+
+// Main program class
+class Program
+{
+    // Entry point of the console application
+    static void Main(string[] args)
+    {
+        // Create an object of type IQuittable
+        // This demonstrates polymorphism
+        // Even though the object is an Employee,
+        // we store it as type IQuittable
+        IQuittable employee = new Employee()
+        {
+            Id = 1,
+            FirstName = "John",
+            LastName = "Smith"
+        };
+
+        // Call the Quit() method using the interface reference
+        employee.Quit();
+
+        // Keeps the console window open until user presses Enter
+        Console.ReadLine();
+    }
+}
